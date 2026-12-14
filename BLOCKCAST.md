@@ -109,8 +109,8 @@ In order, oldest first:
 8. **octets: don't compile the NEON kernels on 32-bit ARM.** Upstream's own
    fix: a cherry-pick of `fbe323c` and a port of `8538d84`. The NEON
    functions were compiled for `target_arch = "arm"` although nothing there
-   calls them, and they use AArch64-only intrinsics, so every 32-bit ARM
-   build (Android `armeabi-v7a`) failed. They are now aarch64-only, and
+   calls them, and they use AArch64-only intrinsics, so 32-bit ARM builds
+   with `std` (Android `armeabi-v7a`) failed. They are now aarch64-only, and
    32-bit ARM keeps the scalar kernels it already ran. Drop this patch at the
    next upstream sync. `8538d84` narrows the `cfg` of the nibble tables in
    `octet.rs`, which conflicts with patch 2 there: keep
